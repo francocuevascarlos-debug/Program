@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             x:Class="BookingHotel.Views.ReservasPage"
+             x:Name="Pagina"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:ReservasViewModel />
+  </ContentPage.BindingContext>
+
+  <Grid RowSpacing="0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Entry Grid.Row="0" Text="{Binding Filtro}" Placeholder="Buscar por hotel, cliente o nombre"
+           Margin="16,12,16,0" TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+    <ScrollView Grid.Row="1">
+      <StackLayout Padding="16" Spacing="12">
+        <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                           Color="{StaticResource Primario}" />
+        <Label Text="No hay reservas para mostrar." IsVisible="{Binding SinResultados}"
+               HorizontalTextAlignment="Center" TextColor="#52606D" />
+
+        <StackLayout BindableLayout.ItemsSource="{Binding Reservas}" Spacing="12">
+          <BindableLayout.ItemTemplate>
+            <DataTemplate>
+              <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+                <StackLayout Spacing="2">
+                  <Label Text="{Binding Encabezado}" FontAttributes="Bold" FontSize="17"
+                         TextColor="{StaticResource Azul}" />
+                  <Label Text="{Binding Fechas}" FontSize="14" TextColor="Black" />
+                  <Label Text="{Binding Detalle}" FontSize="13" TextColor="#52606D" />
+                  <Label Text="{Binding Tomador}" FontSize="13" TextColor="#52606D" />
+                  <Label Text="{Binding Cliente}" FontSize="13" TextColor="#52606D"
+                         IsVisible="{Binding Source={x:Reference Pagina}, Path=BindingContext.EsAdmin}" />
+                  <Label Text="{Binding Total}" FontAttributes="Bold" FontSize="15" TextColor="#1E5AA8" />
+                  <Label Text="✔ Pagada" IsVisible="{Binding EstaPagada}" FontAttributes="Bold" FontSize="13" TextColor="#1E8E3E" />
+                  <Label Text="Pago pendiente" IsVisible="{Binding Pendiente}" FontAttributes="Bold" FontSize="13" TextColor="#F5A623" />
+                  <Button Text="PAGAR" IsVisible="{Binding Pendiente}" CornerRadius="18" HeightRequest="38" Margin="0,8,0,0"
+                          BackgroundColor="#1E8E3E" TextColor="White" FontAttributes="Bold"
+                          Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.PagarCommand}"
+                          CommandParameter="{Binding .}" />
+                  <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+                    <Button Text="Editar" HorizontalOptions="FillAndExpand" CornerRadius="18" HeightRequest="38"
+                            BackgroundColor="{StaticResource Primario}" TextColor="White"
+                            Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.EditarCommand}"
+                            CommandParameter="{Binding .}" />
+                    <Button Text="Eliminar" HorizontalOptions="FillAndExpand" CornerRadius="18" HeightRequest="38"
+                            BackgroundColor="#FDECEC" TextColor="#C0392B"
+                            Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.EliminarCommand}"
+                            CommandParameter="{Binding .}" />
+                  </StackLayout>
+                </StackLayout>
+              </Frame>
+            </DataTemplate>
+          </BindableLayout.ItemTemplate>
+        </StackLayout>
+      </StackLayout>
+    </ScrollView>
+
+    <Button Grid.Row="2" Text="+ NUEVA RESERVA" Command="{Binding NuevoCommand}"
+            Style="{StaticResource Boton}" Margin="16,8,16,16" />
+  </Grid>
+</ContentPage>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             xmlns:b="clr-namespace:BookingHotel.Behaviors"
+             x:Class="BookingHotel.Views.LoginRegisterPage"
+             Title="{Binding Titulo}"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:LoginRegisterViewModel />
+  </ContentPage.BindingContext>
+
+  <ScrollView>
+    <StackLayout Padding="24,40,24,24" Spacing="18">
+
+      <!-- Logo -->
+            <Image Source="logo_bh" HeightRequest="110" WidthRequest="110"
+       Aspect="AspectFit" HorizontalOptions="Center">
+                <Image.Behaviors>
+                    <b:EntradaBehavior Duracion="800" Desplazamiento="-40" EscalaInicial="0.4" Rebote="True" />
+                </Image.Behaviors>
+            </Image>
+
+            <Label Text="Booking Hotel" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource Azul}"
+             HorizontalTextAlignment="Center">
+        <Label.Behaviors>
+          <b:EntradaBehavior Retraso="200" Desplazamiento="20" />
+        </Label.Behaviors>
+      </Label>
+
+      <!-- Tarjeta con login y registro -->
+      <Frame CornerRadius="18" Padding="18" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+        <Frame.Behaviors>
+          <b:EntradaBehavior Retraso="350" Desplazamiento="60" />
+        </Frame.Behaviors>
+
+        <StackLayout Spacing="16">
+
+          <!-- Pestañas -->
+          <Grid ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Text="Iniciar sesión" Command="{Binding MostrarLoginCommand}"
+                    CornerRadius="20" HeightRequest="40" FontAttributes="Bold"
+                    BackgroundColor="{StaticResource Primario}" TextColor="White">
+              <Button.Triggers>
+                <DataTrigger TargetType="Button" Binding="{Binding EsRegistro}" Value="True">
+                  <Setter Property="BackgroundColor" Value="#EEF2F6" />
+                  <Setter Property="TextColor" Value="#52606D" />
+                </DataTrigger>
+              </Button.Triggers>
+            </Button>
+
+            <Button Grid.Column="1" Text="Registrarse" Command="{Binding MostrarRegistroCommand}"
+                    CornerRadius="20" HeightRequest="40" FontAttributes="Bold"
+                    BackgroundColor="#EEF2F6" TextColor="#52606D">
+              <Button.Triggers>
+                <DataTrigger TargetType="Button" Binding="{Binding EsRegistro}" Value="True">
+                  <Setter Property="BackgroundColor" Value="{StaticResource Primario}" />
+                  <Setter Property="TextColor" Value="White" />
+                </DataTrigger>
+              </Button.Triggers>
+            </Button>
+          </Grid>
+
+          <!-- Los dos paneles comparten la misma celda; solo uno se ve a la vez -->
+          <Grid>
+
+            <!-- Panel: Iniciar sesión (entra y sale por la izquierda) -->
+            <StackLayout Spacing="10">
+              <StackLayout.Behaviors>
+                <b:PanelAnimadoBehavior Visible="{Binding MostrarLogin}" Desde="-1" />
+              </StackLayout.Behaviors>
+              <Entry Text="{Binding CorreoLogin}" Placeholder="Correo" Keyboard="Email"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding ClaveLogin}" Placeholder="Contraseña" IsPassword="True"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Button Text="INICIAR SESIÓN" Command="{Binding IniciarSesionCommand}"
+                      Style="{StaticResource Boton}" Margin="0,8,0,0" />
+            </StackLayout>
+
+            <!-- Panel: Registro (entra y sale por la derecha) -->
+            <StackLayout Spacing="10">
+              <StackLayout.Behaviors>
+                <b:PanelAnimadoBehavior Visible="{Binding EsRegistro}" Desde="1" />
+              </StackLayout.Behaviors>
+              <Entry Text="{Binding NombreUsuario}" Placeholder="Nombre de usuario"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding Nombres}" Placeholder="Nombres"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding Apellidos}" Placeholder="Apellidos"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding CorreoRegistro}" Placeholder="Correo" Keyboard="Email"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding ClaveRegistro}" Placeholder="Contraseña (mínimo 6 caracteres)" IsPassword="True"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Entry Text="{Binding ConfirmarClave}" Placeholder="Confirmar contraseña" IsPassword="True"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+              <Button Text="CREAR CUENTA" Command="{Binding RegistrarCommand}"
+                      Style="{StaticResource Boton}" Margin="0,8,0,0" />
+            </StackLayout>
+          </Grid>
+
+          <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                             Color="{StaticResource Primario}" />
+        </StackLayout>
+      </Frame>
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             x:Class="BookingHotel.Views.CatalogoHotelesPage"
+             x:Name="Pagina"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:CatalogoHotelesViewModel />
+  </ContentPage.BindingContext>
+
+  <Grid RowSpacing="0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <Entry Grid.Row="0" Text="{Binding Filtro}" Placeholder="Buscar por nombre, localidad o provincia"
+           Margin="16,12,16,0" TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+    <ScrollView Grid.Row="1">
+      <StackLayout Padding="16" Spacing="12">
+        <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                           Color="{StaticResource Primario}" />
+        <Label Text="No hay hoteles para mostrar." IsVisible="{Binding SinResultados}"
+               HorizontalTextAlignment="Center" TextColor="#52606D" />
+
+        <StackLayout BindableLayout.ItemsSource="{Binding Hoteles}" Spacing="12">
+          <BindableLayout.ItemTemplate>
+            <DataTemplate>
+              <Frame CornerRadius="14" Padding="0" HasShadow="True" IsClippedToBounds="True"
+                     BackgroundColor="White" BorderColor="Transparent">
+                <StackLayout Spacing="0">
+                  <Image Source="{Binding Foto}" HeightRequest="130" Aspect="AspectFill" />
+                  <StackLayout Padding="14,10,14,14" Spacing="2">
+                    <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="18" TextColor="{StaticResource Azul}" />
+                    <Label Text="{Binding Estrellas}" TextColor="#F5A623" />
+                    <Label Text="{Binding Ubicacion}" TextColor="#52606D" FontSize="13" />
+                    <Label Text="{Binding Precio}" FontAttributes="Bold" FontSize="15" TextColor="#1E5AA8" Margin="0,4,0,0" />
+                    <Button Text="RESERVAR" Style="{StaticResource Boton}" HeightRequest="42" Margin="0,8,0,0"
+                            IsEnabled="{Binding TieneHabitaciones}"
+                            Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.ReservarCommand}"
+                            CommandParameter="{Binding .}" />
+                  </StackLayout>
+                </StackLayout>
+              </Frame>
+            </DataTemplate>
+          </BindableLayout.ItemTemplate>
+        </StackLayout>
+      </StackLayout>
+    </ScrollView>
+  </Grid>
+</ContentPage>

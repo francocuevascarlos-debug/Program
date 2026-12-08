@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookingHotel.Views.AdministradorFormPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+
+  <ScrollView>
+    <StackLayout Padding="16" Spacing="6">
+
+      <Label Text="Nombre" FontSize="12" TextColor="#52606D" />
+      <Entry Text="{Binding Nombre}" Placeholder="Nombre del administrador" MaxLength="80"
+             TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <StackLayout Orientation="Horizontal" Margin="0,10,0,0">
+        <Label Text="Activo" TextColor="Black" VerticalOptions="Center" HorizontalOptions="FillAndExpand" />
+        <Switch IsToggled="{Binding IsActive}" />
+      </StackLayout>
+
+      <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                         Color="{StaticResource Primario}" />
+
+      <Button Text="GUARDAR" Command="{Binding GuardarCommand}" Style="{StaticResource Boton}"
+              Margin="0,12,0,0" />
+      <Button Text="CANCELAR" Command="{Binding CancelarCommand}" BackgroundColor="Transparent"
+              TextColor="#52606D" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

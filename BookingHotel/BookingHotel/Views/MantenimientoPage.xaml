@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             x:Class="BookingHotel.Views.MantenimientoPage"
+             x:Name="Pagina"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:MantenimientoViewModel />
+  </ContentPage.BindingContext>
+
+  <ScrollView>
+    <StackLayout Padding="16" Spacing="12" BindableLayout.ItemsSource="{Binding Opciones}">
+      <BindableLayout.ItemTemplate>
+        <DataTemplate>
+          <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+            <Frame.GestureRecognizers>
+              <TapGestureRecognizer Command="{Binding Source={x:Reference Pagina}, Path=BindingContext.AbrirCommand}"
+                                    CommandParameter="{Binding Clave}" />
+            </Frame.GestureRecognizers>
+            <StackLayout Orientation="Horizontal" Spacing="14">
+              <Image Source="{Binding Icono}" HeightRequest="40" WidthRequest="40" VerticalOptions="Center" />
+              <StackLayout Spacing="2" VerticalOptions="Center" HorizontalOptions="FillAndExpand">
+                <Label Text="{Binding Texto}" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource Azul}" />
+                <Label Text="{Binding Detalle}" FontSize="13" TextColor="#52606D" />
+              </StackLayout>
+              <Label Text="›" FontSize="26" TextColor="#9AA5B1" VerticalOptions="Center" />
+            </StackLayout>
+          </Frame>
+        </DataTemplate>
+      </BindableLayout.ItemTemplate>
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

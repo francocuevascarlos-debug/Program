@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             x:Class="BookingHotel.Views.ReportesPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:ReportesViewModel />
+  </ContentPage.BindingContext>
+
+  <Grid RowSpacing="0">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ScrollView Grid.Row="0">
+      <StackLayout Padding="16" Spacing="12">
+
+        <!-- Filtros -->
+        <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+          <StackLayout Spacing="8">
+            <Label Text="Filtros" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource Azul}" />
+
+            <Label Text="Hotel" FontSize="13" TextColor="#52606D" />
+            <Picker ItemsSource="{Binding Hoteles}" ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding HotelSeleccionado}" Title="Hotel" TextColor="Black" />
+
+            <Label Text="Estado de pago" FontSize="13" TextColor="#52606D" />
+            <Picker ItemsSource="{Binding EstadosPago}" SelectedItem="{Binding EstadoPago}" TextColor="Black" />
+
+            <StackLayout Orientation="Horizontal" Spacing="10">
+              <Switch IsToggled="{Binding UsarFechas}" VerticalOptions="Center" />
+              <Label Text="Filtrar por rango de fechas" VerticalOptions="Center" TextColor="Black" />
+            </StackLayout>
+
+            <Grid ColumnSpacing="12" IsVisible="{Binding UsarFechas}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackLayout Grid.Column="0">
+                <Label Text="Desde" FontSize="13" TextColor="#52606D" />
+                <DatePicker Date="{Binding Desde}" Format="dd/MM/yyyy" TextColor="Black" />
+              </StackLayout>
+              <StackLayout Grid.Column="1">
+                <Label Text="Hasta" FontSize="13" TextColor="#52606D" />
+                <DatePicker Date="{Binding Hasta}" Format="dd/MM/yyyy" TextColor="Black" />
+              </StackLayout>
+            </Grid>
+
+            <StackLayout IsVisible="{Binding EsAdmin}" Spacing="4">
+              <Label Text="Cliente" FontSize="13" TextColor="#52606D" />
+              <Entry Text="{Binding Cliente}" Placeholder="Usuario del cliente o nombre del tomador"
+                     TextColor="Black" PlaceholderColor="#9AA5B1" />
+            </StackLayout>
+
+            <Label Text="{Binding Aviso}" IsVisible="{Binding HayAviso}" TextColor="#C0392B" FontSize="13" />
+
+            <Button Text="Limpiar filtros" Command="{Binding LimpiarCommand}" CornerRadius="18" HeightRequest="38"
+                    BackgroundColor="#E4EEF8" TextColor="{StaticResource Azul}" />
+          </StackLayout>
+        </Frame>
+
+        <!-- Resumen -->
+        <Label Text="{Binding Resumen}" FontAttributes="Bold" FontSize="15"
+               TextColor="{StaticResource Azul}" HorizontalTextAlignment="Center" />
+
+        <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                           Color="{StaticResource Primario}" />
+        <Label Text="No hay reservas con estos filtros." IsVisible="{Binding SinResultados}"
+               HorizontalTextAlignment="Center" TextColor="#52606D" />
+
+        <!-- Resultados -->
+        <StackLayout BindableLayout.ItemsSource="{Binding Reservas}" Spacing="12">
+          <BindableLayout.ItemTemplate>
+            <DataTemplate>
+              <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+                <StackLayout Spacing="2">
+                  <Label Text="{Binding Encabezado}" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource Azul}" />
+                  <Label Text="{Binding Fechas}" FontSize="14" TextColor="Black" />
+                  <Label Text="{Binding Detalle}" FontSize="13" TextColor="#52606D" />
+                  <Label Text="{Binding Tomador}" FontSize="13" TextColor="#52606D" />
+                  <Label Text="{Binding Cliente}" FontSize="13" TextColor="#52606D" />
+                  <Label Text="{Binding Total}" FontAttributes="Bold" FontSize="15" TextColor="#1E5AA8" />
+                  <Label Text="✔ Pagada" IsVisible="{Binding EstaPagada}" FontAttributes="Bold" FontSize="13" TextColor="#1E8E3E" />
+                  <Label Text="Pago pendiente" IsVisible="{Binding Pendiente}" FontAttributes="Bold" FontSize="13" TextColor="#F5A623" />
+                </StackLayout>
+              </Frame>
+            </DataTemplate>
+          </BindableLayout.ItemTemplate>
+        </StackLayout>
+      </StackLayout>
+    </ScrollView>
+
+    <Button Grid.Row="1" Text="EXPORTAR A CSV" Command="{Binding ExportarCommand}"
+            Style="{StaticResource Boton}" Margin="16,8,16,16" />
+  </Grid>
+</ContentPage>

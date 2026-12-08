@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             xmlns:b="clr-namespace:BookingHotel.Behaviors"
+             x:Class="BookingHotel.Views.MenuPrincipalPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:MenuPrincipalViewModel />
+  </ContentPage.BindingContext>
+
+  <ContentPage.Resources>
+    <ResourceDictionary>
+      <Style x:Key="Tarjeta" TargetType="Frame">
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="HasShadow" Value="True" />
+        <Setter Property="BackgroundColor" Value="White" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="HeightRequest" Value="130" />
+        <Setter Property="Margin" Value="0,0,0,14" />
+        <Setter Property="FlexLayout.Basis" Value="47%" />
+      </Style>
+      <Style x:Key="TarjetaTexto" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="TextColor" Value="{StaticResource Azul}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+      </Style>
+    </ResourceDictionary>
+  </ContentPage.Resources>
+
+  <StackLayout Spacing="0">
+    <!-- Logo (fondo blanco, porque el logo tiene letras negras) -->
+    <StackLayout BackgroundColor="White" Padding="24,40,24,12">
+      <Image Source="logo_booking" HeightRequest="90" Aspect="AspectFit" HorizontalOptions="Center">
+        <Image.Behaviors><b:EntradaBehavior Retraso="0" Desplazamiento="40" /></Image.Behaviors>
+      </Image>
+    </StackLayout>
+
+    <!-- Bienvenida -->
+    <StackLayout BackgroundColor="{StaticResource Azul}" Padding="24,16,24,18" Spacing="2">
+      <Label Text="{Binding Bienvenida}" FontSize="22" FontAttributes="Bold" TextColor="White" />
+      <Label Text="{Binding Rol}" FontSize="14" TextColor="#CFE3F5" />
+    </StackLayout>
+
+    <!-- Accesos fijos -->
+    <ScrollView VerticalOptions="FillAndExpand">
+      <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween" AlignContent="Start" Padding="20">
+
+        <Frame Style="{StaticResource Tarjeta}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="0" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding ReservarCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_hotel_azul" HeightRequest="52" />
+            <Label Text="Reservar hotel" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+        <Frame Style="{StaticResource Tarjeta}" IsVisible="{Binding EsAdmin}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="100" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding MantenimientoCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_maintenance" HeightRequest="52" />
+            <Label Text="Mantenimiento" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+        <Frame Style="{StaticResource Tarjeta}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="200" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding ReservasCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_calendar" HeightRequest="52" />
+            <Label Text="{Binding TextoReservas}" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+        <Frame Style="{StaticResource Tarjeta}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="300" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding ReportesCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_report" HeightRequest="52" />
+            <Label Text="Reportes" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+        <Frame Style="{StaticResource Tarjeta}" IsVisible="{Binding EsAdmin}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="400" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding BackupCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_backup" HeightRequest="52" />
+            <Label Text="Copia de seguridad" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+        <Frame Style="{StaticResource Tarjeta}">
+          <Frame.Behaviors><b:EntradaBehavior Retraso="500" Desplazamiento="40" /></Frame.Behaviors>
+          <Frame.GestureRecognizers><TapGestureRecognizer Command="{Binding CerrarSesionCommand}" /></Frame.GestureRecognizers>
+          <StackLayout VerticalOptions="Center" Spacing="8">
+            <Image Source="ic_logout" HeightRequest="52" />
+            <Label Text="Cerrar sesión" Style="{StaticResource TarjetaTexto}" />
+          </StackLayout>
+        </Frame>
+
+      </FlexLayout>
+    </ScrollView>
+  </StackLayout>
+</ContentPage>

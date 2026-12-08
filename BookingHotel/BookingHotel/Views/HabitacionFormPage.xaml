@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookingHotel.Views.HabitacionFormPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+
+  <ScrollView>
+    <StackLayout Padding="16" Spacing="6">
+
+      <Label Text="Nombre" FontSize="12" TextColor="#52606D" />
+      <Entry Text="{Binding Nombre}" Placeholder="Sencilla, Doble, Suite..." MaxLength="60"
+             TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <Label Text="Capacidad (personas, 1 a 20)" FontSize="12" TextColor="#52606D" />
+      <Entry Text="{Binding Capacidad}" Placeholder="2" MaxLength="2" Keyboard="Numeric"
+             TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                         Color="{StaticResource Primario}" />
+
+      <Button Text="GUARDAR" Command="{Binding GuardarCommand}" Style="{StaticResource Boton}"
+              Margin="0,12,0,0" />
+      <Button Text="CANCELAR" Command="{Binding CancelarCommand}" BackgroundColor="Transparent"
+              TextColor="#52606D" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

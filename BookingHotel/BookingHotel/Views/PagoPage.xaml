@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookingHotel.Views.PagoPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+
+  <ScrollView>
+    <StackLayout Padding="16" Spacing="8">
+
+      <!-- Resumen -->
+      <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent">
+        <StackLayout Spacing="2">
+          <Label Text="{Binding Encabezado}" FontAttributes="Bold" FontSize="17" TextColor="{StaticResource Azul}" />
+          <Label Text="{Binding Fechas}" FontSize="14" TextColor="Black" />
+          <Label Text="Total a pagar" FontSize="13" TextColor="#52606D" Margin="0,8,0,0" />
+          <Label Text="{Binding Monto}" FontAttributes="Bold" FontSize="28" TextColor="#1E5AA8" />
+        </StackLayout>
+      </Frame>
+
+      <Label Text="Método de pago" FontSize="12" TextColor="#52606D" Margin="0,8,0,0" />
+      <Picker ItemsSource="{Binding Metodos}" SelectedItem="{Binding Metodo}" TextColor="Black" />
+
+      <!-- Tarjeta -->
+      <StackLayout IsVisible="{Binding EsTarjeta}" Spacing="6">
+        <Label Text="Nombre en la tarjeta" FontSize="12" TextColor="#52606D" />
+        <Entry Text="{Binding Titular}" Placeholder="Como aparece en la tarjeta" MaxLength="60"
+               TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+        <Label Text="Número de tarjeta" FontSize="12" TextColor="#52606D" />
+        <Entry Text="{Binding Numero}" Placeholder="0000 0000 0000 0000" Keyboard="Numeric" MaxLength="23"
+               TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+        <Grid ColumnSpacing="12">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <StackLayout Grid.Column="0" Spacing="2">
+            <Label Text="Vence (MM/AA)" FontSize="12" TextColor="#52606D" />
+            <Entry Text="{Binding Vence}" Placeholder="08/28" MaxLength="5"
+                   TextColor="Black" PlaceholderColor="#9AA5B1" />
+          </StackLayout>
+          <StackLayout Grid.Column="1" Spacing="2">
+            <Label Text="CVV" FontSize="12" TextColor="#52606D" />
+            <Entry Text="{Binding Cvv}" Placeholder="123" Keyboard="Numeric" MaxLength="4" IsPassword="True"
+                   TextColor="Black" PlaceholderColor="#9AA5B1" />
+          </StackLayout>
+        </Grid>
+      </StackLayout>
+
+      <!-- Transferencia -->
+      <StackLayout IsVisible="{Binding EsTransferencia}" Spacing="6">
+        <Label Text="Realice la transferencia a la cuenta del hotel y escriba aquí el número de referencia que le entregó su banco."
+               FontSize="13" TextColor="#52606D" />
+        <Entry Text="{Binding Referencia}" Placeholder="Número de referencia" MaxLength="40"
+               TextColor="Black" PlaceholderColor="#9AA5B1" />
+      </StackLayout>
+
+      <Frame CornerRadius="12" Padding="12" HasShadow="False" BackgroundColor="#EAF2FB" BorderColor="Transparent"
+             Margin="0,8,0,0">
+        <Label Text="Pago de demostración: no se realiza ningún cargo real. Los datos de la tarjeta no se guardan; solo se registran los últimos 4 dígitos."
+               FontSize="12" TextColor="#1E5AA8" />
+      </Frame>
+
+      <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                         Color="{StaticResource Primario}" />
+
+      <Button Text="{Binding TextoBoton}" Command="{Binding PagarCommand}" Style="{StaticResource Boton}"
+              Margin="0,8,0,0" />
+      <Button Text="CANCELAR" Command="{Binding CancelarCommand}" BackgroundColor="Transparent" TextColor="#52606D" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

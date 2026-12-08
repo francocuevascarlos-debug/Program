@@ -1,0 +1,16 @@
+# Visual Studio / Xamarin
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+packages/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Secretos
+google-services.json
+secrets.*

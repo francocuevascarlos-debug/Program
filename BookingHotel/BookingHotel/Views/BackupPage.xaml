@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:BookingHotel.ViewModels"
+             x:Class="BookingHotel.Views.BackupPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+  <ContentPage.BindingContext>
+    <vm:BackupViewModel />
+  </ContentPage.BindingContext>
+
+  <ScrollView>
+    <StackLayout Padding="20" Spacing="16">
+      <Image Source="ic_backup" HeightRequest="90" Margin="0,16,0,0" />
+
+      <Label Text="{Binding Estado}" HorizontalTextAlignment="Center" FontSize="15" TextColor="#52606D" />
+
+      <Frame CornerRadius="14" Padding="14" HasShadow="True" BackgroundColor="White" BorderColor="Transparent"
+             IsVisible="{Binding HayDetalle}">
+        <StackLayout Spacing="6">
+          <Label Text="Contenido de la copia" FontAttributes="Bold" FontSize="16" TextColor="{StaticResource Azul}" />
+          <StackLayout BindableLayout.ItemsSource="{Binding Detalle}" Spacing="4">
+            <BindableLayout.ItemTemplate>
+              <DataTemplate>
+                <Label Text="{Binding .}" FontSize="14" TextColor="Black" />
+              </DataTemplate>
+            </BindableLayout.ItemTemplate>
+          </StackLayout>
+        </StackLayout>
+      </Frame>
+
+      <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                         Color="{StaticResource Primario}" />
+
+      <Button Text="GENERAR COPIA DE SEGURIDAD" Command="{Binding RespaldarCommand}"
+              Style="{StaticResource Boton}" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>

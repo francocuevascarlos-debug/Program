@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BookingHotel.Views.TipoHabitacionFormPage"
+             Title="{Binding Titulo}" BackgroundColor="{StaticResource Fondo}">
+
+  <ScrollView>
+    <StackLayout Padding="16" Spacing="6">
+
+      <Label Text="Hotel" FontSize="12" TextColor="#52606D" />
+      <Picker Title="Elija el hotel" ItemsSource="{Binding Hoteles}" ItemDisplayBinding="{Binding Nombre}"
+              SelectedItem="{Binding HotelSeleccionado}" IsEnabled="{Binding EsNuevo}" TextColor="Black" />
+
+      <Label Text="Habitación" FontSize="12" TextColor="#52606D" />
+      <Picker Title="Elija la habitación" ItemsSource="{Binding Habitaciones}" ItemDisplayBinding="{Binding Nombre}"
+              SelectedItem="{Binding HabitacionSeleccionada}" IsEnabled="{Binding EsNuevo}" TextColor="Black" />
+
+      <Label Text="Descripción" FontSize="12" TextColor="#52606D" />
+      <Editor Text="{Binding Descripcion}" Placeholder="Qué incluye este tipo de habitación" MaxLength="200"
+              HeightRequest="80" TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <Label Text="Precio por noche" FontSize="12" TextColor="#52606D" />
+      <Entry Text="{Binding Precio}" Placeholder="0.00" Keyboard="Numeric" MaxLength="12"
+             TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <Label Text="Cantidad de habitaciones (1 a 255)" FontSize="12" TextColor="#52606D" />
+      <Entry Text="{Binding NumHabitaciones}" Placeholder="10" Keyboard="Numeric" MaxLength="3"
+             TextColor="Black" PlaceholderColor="#9AA5B1" />
+
+      <ActivityIndicator IsRunning="{Binding EstaOcupado}" IsVisible="{Binding EstaOcupado}"
+                         Color="{StaticResource Primario}" />
+
+      <Button Text="GUARDAR" Command="{Binding GuardarCommand}" Style="{StaticResource Boton}"
+              Margin="0,12,0,0" />
+      <Button Text="CANCELAR" Command="{Binding CancelarCommand}" BackgroundColor="Transparent"
+              TextColor="#52606D" />
+    </StackLayout>
+  </ScrollView>
+</ContentPage>
